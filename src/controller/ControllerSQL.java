@@ -1,6 +1,7 @@
 package controller;
 
 import database.Conexion;
+import database.ConexionSQL;
 import java.sql.*;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -271,7 +272,7 @@ public class ControllerSQL {
         }
     }
 
-    public List<Venta> listarVentas() throws SQLException {
+    /*public List<Venta> listarVentas() throws SQLException {
         List<Venta> lista = new ArrayList<>();
         String sql = """
             SELECT v.id_venta, v.fecha_venta, v.id_cliente, c.nombre, c.apellido, v.total
@@ -299,9 +300,7 @@ public class ControllerSQL {
             }
         }
         return lista;
-    }
-<<<<<<< Upstream, based on origin/main
-=======
+    }*/
     public List<Venta> listarVentas() throws SQLException {
     List<Venta> lista = new ArrayList<>();
     String sql = """
@@ -330,5 +329,4 @@ public class ControllerSQL {
     }
     return lista;
 }
->>>>>>> 4e175d2 Actualizacion 1/12
 }
