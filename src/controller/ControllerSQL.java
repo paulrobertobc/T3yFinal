@@ -300,4 +300,35 @@ public class ControllerSQL {
         }
         return lista;
     }
+<<<<<<< Upstream, based on origin/main
+=======
+    public List<Venta> listarVentas() throws SQLException {
+    List<Venta> lista = new ArrayList<>();
+    String sql = """
+        SELECT v.ID, v.Fecha, v.ClienteID, c.Nombre, c.Apellido, v.Total
+        FROM Ventas v
+        INNER JOIN Clientes c ON v.ClienteID = c.ID
+    """;
+
+    try (Connection con = ConexionSQL.conectar();
+         Statement st = con.createStatement();
+         ResultSet rs = st.executeQuery(sql)) {
+        
+        while (rs.next()) {
+            Venta v = new Venta();
+            v.setID(rs.getInt("ID"));
+            v.setFecha(rs.getTimestamp("Fecha").toLocalDateTime());
+
+            Cliente c = new Cliente();
+            c.setID(rs.getInt("ClienteID"));
+            c.setNombre(rs.getString("Nombre"));
+            c.setApellido(rs.getString("Apellido"));
+            v.setComprador(c);
+
+            lista.add(v);
+        }
+    }
+    return lista;
+}
+>>>>>>> 4e175d2 Actualizacion 1/12
 }
