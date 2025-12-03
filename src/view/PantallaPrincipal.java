@@ -27,7 +27,7 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     
     public PantallaPrincipal() {
         initComponents();
-        Conexion.getConexion();
+        //Conexion.getConexion();
         llenadoTablasGeneral();
     }
 
