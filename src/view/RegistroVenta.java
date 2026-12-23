@@ -133,9 +133,17 @@ public class RegistroVenta extends javax.swing.JFrame {
 
         jLabel1.setText("Nombre");
 
+        tfNombre.setText("qw");
+
         jLabel2.setText("DNI");
 
+        tfDni.setText("12345678");
+
         jLabel4.setText("E-mail");
+
+        tfTelefono.setText("123456789");
+
+        tfEmail.setText("qw@r.com");
 
         btnRegistrarVenta.setText("Registrar venta");
         btnRegistrarVenta.addActionListener(new java.awt.event.ActionListener() {
@@ -175,6 +183,8 @@ public class RegistroVenta extends javax.swing.JFrame {
 
         jLabel3.setText("Telefono");
 
+        tfApellido.setText("ew");
+
         Apellido.setText("Apellido");
 
         lbAtendidoAntes.setText("* Estuvo usted en la mesa {}");
@@ -194,7 +204,7 @@ public class RegistroVenta extends javax.swing.JFrame {
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(108, 108, 108)
                         .addComponent(jLabel5)))
-                .addGap(0, 31, Short.MAX_VALUE))
+                .addGap(0, 43, Short.MAX_VALUE))
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
@@ -231,7 +241,7 @@ public class RegistroVenta extends javax.swing.JFrame {
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(checkRecibo)
                             .addComponent(btnRegistrarVenta))))
-                .addContainerGap(52, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -265,7 +275,7 @@ public class RegistroVenta extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnAgregarPedido)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 166, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 178, Short.MAX_VALUE)
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lbTotal)
@@ -287,17 +297,11 @@ public class RegistroVenta extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
@@ -361,7 +365,6 @@ public class RegistroVenta extends javax.swing.JFrame {
         Venta nuevaVenta = new Venta();
         nuevaVenta.agregarVentayFecha(id,listaMientras, ahora, nuevo);
         controlador.agregarAlistaVenta(nuevaVenta);
-        listaMientras.clear();
         llenadoLista();
         mesero.atendidos = mesero.atendidos + 1;
         cajero.atendidos = cajero.atendidos + 1;
@@ -369,7 +372,7 @@ public class RegistroVenta extends javax.swing.JFrame {
         if (checkRecibo.isSelected()){
             nuevaVenta.guardarBoleta();
         }
-        
+        listaMientras.clear();
         JOptionPane.showMessageDialog(this, "Venta registrada correctamente a " + nuevo.getNombre());
         this.addWindowListener(new java.awt.event.WindowAdapter() {
             @Override

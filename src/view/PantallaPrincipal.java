@@ -3,7 +3,6 @@ package view;
 
 import controller.Controller;
 import controller.ControllerSQL;
-import database.Conexion;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
@@ -43,6 +42,7 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         jLabel3 = new javax.swing.JLabel();
         jScrollPane3 = new javax.swing.JScrollPane();
         tablaEmpleados = new javax.swing.JTable();
+        labelCapital = new javax.swing.JLabel();
         lbFondoWallpaper = new javax.swing.JLabel();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu3 = new javax.swing.JMenu();
@@ -113,7 +113,7 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         });
         jScrollPane2.setViewportView(tablaProductosGeneral);
 
-        getContentPane().add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 50, 670, 161));
+        getContentPane().add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 50, 490, 161));
 
         jLabel1.setFont(new java.awt.Font("Dubai", 1, 24)); // NOI18N
         jLabel1.setText("Productos");
@@ -150,8 +150,11 @@ public class PantallaPrincipal extends javax.swing.JFrame {
 
         getContentPane().add(jScrollPane3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 500, 670, 130));
 
+        labelCapital.setText("Capital: S/");
+        getContentPane().add(labelCapital, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 60, -1, -1));
+
         lbFondoWallpaper.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/wallpaperMenu.jpg"))); // NOI18N
-        getContentPane().add(lbFondoWallpaper, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 710, 640));
+        getContentPane().add(lbFondoWallpaper, new org.netbeans.lib.awtextra.AbsoluteConstraints(-690, 0, 1400, 640));
 
         jMenu3.setText("Archivo");
 
@@ -445,6 +448,7 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     
     
     public void llenadoTablasGeneral(){
+        labelCapital.setText("Capital: S/"+controlador.getCapital());
         DefaultTableModel modelo1 = (DefaultTableModel) tablaClientes.getModel();
         modelo1.setRowCount(0);
         tablaClientes.setDefaultEditor(Object.class, null);
@@ -547,6 +551,7 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;
+    private javax.swing.JLabel labelCapital;
     private javax.swing.JLabel lbFondoWallpaper;
     private javax.swing.JTable tablaClientes;
     private javax.swing.JTable tablaEmpleados;
