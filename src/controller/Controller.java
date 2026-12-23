@@ -29,6 +29,7 @@ public class Controller{
 
     public Controller() {
         this.listaClientes = new ArrayList<>();
+        listaClientes.add(new Cliente(1298,86.5,"Pepito","Alejandrito","87235167","98064123","pepitoAlejandro@.com"));
         this.listaMeseros = new ArrayList<>();
         listaMeseros.add(new Empleado(1201,1200, "Mesero", "Elme", "Sero", "56432781","987064123","elmesero@gmail.com"));
         listaMeseros.add(new Empleado(1601,1200, "Mesero", "Lame", "Sera", "57532781","987014123","lamesera@gmail.com"));
