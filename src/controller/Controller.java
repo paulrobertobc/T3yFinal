@@ -30,8 +30,14 @@ public class Controller{
     public Controller() {
         this.listaClientes = new ArrayList<>();
         this.listaMeseros = new ArrayList<>();
+        listaMeseros.add(new Empleado(1201,1200, "Mesero", "Elme", "Sero", "56432781","987064123","elmesero@gmail.com"));
+        listaMeseros.add(new Empleado(1601,1200, "Mesero", "Lame", "Sera", "57532781","987014123","lamesera@gmail.com"));
         this.listaCocineros = new ArrayList<>();
+        listaCocineros.add(new Empleado(7598,1200,"Cocinero", "Laco","Cinera","34162570","987043251","lacocinera@gmail.com"));
+        listaCocineros.add(new Empleado(7508,1200,"Cocinero", "Elco","Cinero","34100570","987041151","elcocinero@gmail.com"));
         this.listaCajeros = new ArrayList<>();
+        listaCajeros.add(new Empleado(9012,1200,"Cajero","Laca","Jera","87091232","934178203","lacajera@gmail.com"));
+        listaCajeros.add(new Empleado(9992,1200,"Cajero","Elca","Jero","99091232","998778203","elcajero@gmail.com"));
         this.listaVenta = new ArrayList<>(); 
 
     }

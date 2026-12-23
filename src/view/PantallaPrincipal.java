@@ -27,7 +27,6 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     
     public PantallaPrincipal() {
         initComponents();
-        //Conexion.getConexion();
         llenadoTablasGeneral();
     }
 
@@ -72,17 +71,17 @@ public class PantallaPrincipal extends javax.swing.JFrame {
 
         tablaClientes.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null}
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null}
             },
             new String [] {
-                "ID", "Nombre", "Apellido", "DNI", "E-mail", "Telefono", "Total gastado"
+                "Nombre", "Apellido", "DNI", "E-mail", "Telefono", "Total gastado"
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.Integer.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.Double.class
+                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.Double.class
             };
 
             public Class getColumnClass(int columnIndex) {
@@ -91,7 +90,7 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         });
         jScrollPane1.setViewportView(tablaClientes);
 
-        getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 270, 740, 161));
+        getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 270, 670, 161));
 
         tablaProductosGeneral.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -114,7 +113,7 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         });
         jScrollPane2.setViewportView(tablaProductosGeneral);
 
-        getContentPane().add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 50, 630, 161));
+        getContentPane().add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 50, 670, 161));
 
         jLabel1.setFont(new java.awt.Font("Dubai", 1, 24)); // NOI18N
         jLabel1.setText("Productos");
@@ -130,17 +129,17 @@ public class PantallaPrincipal extends javax.swing.JFrame {
 
         tablaEmpleados.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null}
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null}
             },
             new String [] {
-                "ID", "Tipo", "Sueldo", "Nombre", "Apellido", "DNI", "E-mail", "Telefono", "Total atendidos"
+                "Tipo", "Nombre", "Apellido", "Telefono", "Total atendidos"
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.Integer.class, java.lang.String.class, java.lang.Double.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.Integer.class
+                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.Integer.class
             };
 
             public Class getColumnClass(int columnIndex) {
@@ -149,10 +148,10 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         });
         jScrollPane3.setViewportView(tablaEmpleados);
 
-        getContentPane().add(jScrollPane3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 500, 1030, 261));
+        getContentPane().add(jScrollPane3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 500, 670, 130));
 
         lbFondoWallpaper.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/wallpaperMenu.jpg"))); // NOI18N
-        getContentPane().add(lbFondoWallpaper, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 1060, 770));
+        getContentPane().add(lbFondoWallpaper, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 710, 640));
 
         jMenu3.setText("Archivo");
 
@@ -371,7 +370,8 @@ public class PantallaPrincipal extends javax.swing.JFrame {
 
     private void btnConectarBDMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnConectarBDMouseClicked
         // TODO add your handling code here:
-        //la bse de datos pes
+        JOptionPane.showMessageDialog(this, "XD");
+        /*
         try {
             ControllerSQL db = new ControllerSQL(); 
 
@@ -406,7 +406,7 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(this, "Error al traer datos de SQL: " + ex.getMessage());
             ex.printStackTrace(); 
-        }
+        }*/
     }//GEN-LAST:event_btnConectarBDMouseClicked
 
     private void btnAcercaDeMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnAcercaDeMouseClicked
@@ -455,19 +455,19 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         modelo3.setRowCount(0);
         tablaEmpleados.setDefaultEditor(Object.class, null);
         for (Cliente c : controlador.listaClientes){
-            modelo1.addRow(new Object[]{c.getID(),c.getNombre(), c.getApellido(), c.getDNI(), c.getEmail(), c.getTelefono(), c.total});
+            modelo1.addRow(new Object[]{c.getNombre(), c.getApellido(), c.getDNI(), c.getEmail(), c.getTelefono(), c.total});
         }
         for(Producto p : elInventario.listaProductos){
             modelo2.addRow(new Object[]{p.getID(),p.getNombre(), p.getCategoria(), p.getPrecio(), p.getStock()});
         }
         for(Empleado e : controlador.listaMeseros){
-            modelo3.addRow(new Object[]{e.getID(),e.getTipo(),e.getSueldo(),e.getNombre(), e.getApellido(), e.getDNI(), e.getEmail(), e.getTelefono(), e.getAtendidos()});
+            modelo3.addRow(new Object[]{e.getTipo(), e.getNombre(), e.getApellido(), e.getTelefono(), e.getAtendidos()});
         }
         for (Empleado e : controlador.listaCajeros){
-            modelo3.addRow(new Object[]{e.getID(),e.getTipo(),e.getSueldo(), e.getNombre(), e.getApellido(), e.getDNI(), e.getEmail(), e.getTelefono(), e.getAtendidos()});
+            modelo3.addRow(new Object[]{e.getTipo(), e.getNombre(), e.getApellido(), e.getTelefono(), e.getAtendidos()});
         }
         for(Empleado e : controlador.listaCocineros){
-            modelo3.addRow(new Object[]{e.getID(),e.getTipo(),e.getSueldo(),e.getNombre(), e.getApellido(), e.getDNI(), e.getEmail(), e.getTelefono(), e.getAtendidos()});
+            modelo3.addRow(new Object[]{e.getTipo(), e.getNombre(), e.getApellido(), e.getTelefono(), e.getAtendidos()});
         }
     }
     

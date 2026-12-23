@@ -133,17 +133,9 @@ public class RegistroVenta extends javax.swing.JFrame {
 
         jLabel1.setText("Nombre");
 
-        tfNombre.setText("we");
-
         jLabel2.setText("DNI");
 
-        tfDni.setText("12345678");
-
         jLabel4.setText("E-mail");
-
-        tfTelefono.setText("123456789");
-
-        tfEmail.setText("qw@i.com");
 
         btnRegistrarVenta.setText("Registrar venta");
         btnRegistrarVenta.addActionListener(new java.awt.event.ActionListener() {
@@ -182,8 +174,6 @@ public class RegistroVenta extends javax.swing.JFrame {
         jLabel6.setText("Registrar venta a cliente");
 
         jLabel3.setText("Telefono");
-
-        tfApellido.setText("wee");
 
         Apellido.setText("Apellido");
 

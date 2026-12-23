@@ -27,6 +27,7 @@ public class Inventario implements Comportamiento<Producto>{
         listaProductos.add(new Producto(32112,"1/4 Mostrito", 15.00, "Rostizados",10 ));
         listaProductos.add(new Producto(897453,"Bisteck a lo macho", 15.00, "Parrillas",10 ));
         listaProductos.add(new Producto(07213,"Coca cola 1/2 L", 3.5, "Bebidas",40 ));
+        listaProductos.add(new Producto(99913,"Alitas Broaster 4 un", 16, "Rostizados",100));
     }
     
     @Override

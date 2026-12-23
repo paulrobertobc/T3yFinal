@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import javax.swing.JComboBox;
 import javax.swing.JOptionPane;
 import model.Empleado;
+import model.Persona;
 
 /**
  *
@@ -74,6 +75,7 @@ public class EdicionEmpleado extends javax.swing.JFrame {
             tfEmail.setText(a.getEmail());
             cbElegirTipo.setSelectedItem(a.getTipo());
             tfSueldo.setText(String.valueOf(a.getSueldo()));
+            labelID.setText("ID: "+a.getID()+" | No se puede cambiar.");
         }
     }
     /**
@@ -108,7 +110,8 @@ public class EdicionEmpleado extends javax.swing.JFrame {
         cbElegirTipo = new javax.swing.JComboBox<>();
         jLabel8 = new javax.swing.JLabel();
         tfSueldo = new javax.swing.JTextField();
-        jLabel9 = new javax.swing.JLabel();
+        labelID = new javax.swing.JLabel();
+        btnDespedir = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Editar");
@@ -173,7 +176,14 @@ public class EdicionEmpleado extends javax.swing.JFrame {
 
         jLabel8.setText("Sueldo");
 
-        jLabel9.setText("El ID no se puede cambiar");
+        labelID.setText("El ID no se puede cambiar");
+
+        btnDespedir.setText("Despedir");
+        btnDespedir.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnDespedirActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -191,7 +201,6 @@ public class EdicionEmpleado extends javax.swing.JFrame {
                                 .addGap(50, 50, 50)
                                 .addComponent(rbCajeros))
                             .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addGap(14, 14, 14)
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                                         .addComponent(jLabel1)
@@ -210,7 +219,8 @@ public class EdicionEmpleado extends javax.swing.JFrame {
                                     .addComponent(tfTelefono)
                                     .addComponent(tfEmail)
                                     .addComponent(cbElegirTipo, 0, 150, Short.MAX_VALUE)
-                                    .addComponent(tfSueldo)))))
+                                    .addComponent(tfSueldo)))
+                            .addComponent(btnDespedir)))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(71, 71, 71)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
@@ -221,12 +231,12 @@ public class EdicionEmpleado extends javax.swing.JFrame {
                                     .addGap(6, 6, 6)
                                     .addComponent(elComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 155, javax.swing.GroupLayout.PREFERRED_SIZE)))))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(92, 92, 92)
+                        .addGap(96, 96, 96)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGap(6, 6, 6)
                                 .addComponent(btnEditar, javax.swing.GroupLayout.PREFERRED_SIZE, 112, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(jLabel9))))
+                            .addComponent(labelID))))
                 .addContainerGap(25, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
@@ -271,11 +281,13 @@ public class EdicionEmpleado extends javax.swing.JFrame {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel8)
                     .addComponent(tfSueldo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jLabel9)
+                .addGap(18, 18, 18)
+                .addComponent(labelID)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnEditar)
-                .addGap(12, 12, 12))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(btnDespedir)
+                .addContainerGap(16, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -442,11 +454,33 @@ public class EdicionEmpleado extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_rbCajerosMouseClicked
 
+    private void btnDespedirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDespedirActionPerformed
+        // TODO add your handling code here:
+        Persona e = null;
+        if (rbMeseros.isSelected()){
+            e = listaMeseros.stream().filter(p -> p.getNombre().equalsIgnoreCase(nombreTemporal)).findFirst().orElse(null);
+            principal.controlador.listaMeseros.remove(e);
+        }
+        if (rbCocineros.isSelected()){
+            e = listaCocineros.stream().filter(p -> p.getNombre().equalsIgnoreCase(nombreTemporal)).findFirst().orElse(null);
+            principal.controlador.listaCocineros.remove(e);
+        }
+        if (rbCajeros.isSelected()){
+            e = listaCajeros.stream().filter(p -> p.getNombre().equalsIgnoreCase(nombreTemporal)).findFirst().orElse(null);
+            principal.controlador.listaCajeros.remove(e);
+        }
+        if (e != null){
+            JOptionPane.showMessageDialog(this,e.getNombre()+" "+e.getApellido()+" fue despedido");
+            dispose();
+        }
+    }//GEN-LAST:event_btnDespedirActionPerformed
+
     /**
      * @param args the command line arguments
      */
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnDespedir;
     private javax.swing.JButton btnEditar;
     private javax.swing.ButtonGroup buttonGroup1;
     private javax.swing.JComboBox<String> cbElegirTipo;
@@ -459,8 +493,8 @@ public class EdicionEmpleado extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
-    private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
+    private javax.swing.JLabel labelID;
     private javax.swing.JLabel lbtipo;
     private javax.swing.JRadioButton rbCajeros;
     private javax.swing.JRadioButton rbCocineros;
