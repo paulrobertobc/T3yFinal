@@ -19,7 +19,7 @@ import model.Venta;
  *
  * @author PAUL
  */
-public class Controller{
+public class Controlador{
     public ArrayList<Cliente> listaClientes;
     public ArrayList<Empleado> listaMeseros;
     public ArrayList<Empleado> listaCocineros;
@@ -27,7 +27,7 @@ public class Controller{
     public ArrayList<Venta> listaVenta;
     public double Capital;
 
-    public Controller() {
+    public Controlador() {
         this.listaClientes = new ArrayList<>();
         listaClientes.add(new Cliente(1298,86.5,"Pepito","Alejandrito","87235167","98064123","pepitoAlejandro@.com"));
         Capital = 86.5;

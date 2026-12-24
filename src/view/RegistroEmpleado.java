@@ -2,7 +2,7 @@
 package view;
 
 import java.util.Random;
-import controller.Controller;
+import controller.Controlador;
 import java.awt.HeadlessException;
 import javax.swing.JOptionPane;
 import model.Empleado;
@@ -15,7 +15,7 @@ public class RegistroEmpleado extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(RegistroEmpleado.class.getName());
 
-    private Controller controlador;
+    private Controlador controlador;
     private Random random = new Random();
     public PantallaPrincipal principal;
     
@@ -25,7 +25,7 @@ public class RegistroEmpleado extends javax.swing.JFrame {
      * @param principal
      * @param controlador
      */
-    public RegistroEmpleado(PantallaPrincipal principal, Controller controlador) {
+    public RegistroEmpleado(PantallaPrincipal principal, Controlador controlador) {
         initComponents();
         this.principal = principal;
         setLocationRelativeTo(null);

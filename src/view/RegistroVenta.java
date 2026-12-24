@@ -2,7 +2,7 @@
 package view;
 
 import java.util.Random;
-import controller.Controller;
+import controller.Controlador;
 //import controller.ControllerSQL;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -34,7 +34,7 @@ public class RegistroVenta extends javax.swing.JFrame {
     public ArrayList<String> listaMientras = new ArrayList<>();
     public Venta ventaPrincipal;
     public double total = 0;
-    public Controller controlador;
+    public Controlador controlador;
     public PantallaPrincipal principal;
     public LocalDateTime ahora = LocalDateTime.now();
     public String recibo;
@@ -44,7 +44,7 @@ public class RegistroVenta extends javax.swing.JFrame {
     public Empleado cocinero;
     private Random random = new Random();
     
-    public RegistroVenta(Inventario in, Venta ventaPrincipal, Controller contro, PantallaPrincipal principal) {
+    public RegistroVenta(Inventario in, Venta ventaPrincipal, Controlador contro, PantallaPrincipal principal) {
         initComponents();
         setLocationRelativeTo(null);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);

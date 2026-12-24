@@ -1,8 +1,7 @@
 
 package view;
 
-import controller.Controller;
-import controller.ControllerSQL;
+import controller.Controlador;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
@@ -19,7 +18,7 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PantallaPrincipal.class.getName());
 
     
-    public Controller controlador = new Controller();
+    public Controlador controlador = new Controlador();
     public Inventario elInventario = new Inventario();
     public Venta ventaPrincipal = new Venta();
 
@@ -374,42 +373,6 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     private void btnConectarBDMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnConectarBDMouseClicked
         // TODO add your handling code here:
         JOptionPane.showMessageDialog(this, "XD");
-        /*
-        try {
-            ControllerSQL db = new ControllerSQL(); 
-
-            elInventario.listaProductos = new ArrayList<>(db.listarProductos());
-            
-            controlador.listaClientes = new ArrayList<>(db.listarClientes());
-            
-            controlador.listaVenta = new ArrayList<>(db.listarVentas());
-            
-            List<Empleado> todosEmpleados = db.listarEmpleados();
-            
-            controlador.listaMeseros.clear();
-            controlador.listaCocineros.clear();
-            controlador.listaCajeros.clear();
-            
-            for (Empleado e : todosEmpleados) {
-                String cargo = e.getTipo().trim().toLowerCase();
-                
-                if (cargo.equals("mesero")) {
-                    controlador.listaMeseros.add(e);
-                } else if (cargo.equals("cocinero")) {
-                    controlador.listaCocineros.add(e);
-                } else if (cargo.equals("cajero")) {
-                    controlador.listaCajeros.add(e);
-                }
-            }
-
-            llenadoTablasGeneral();
-
-            JOptionPane.showMessageDialog(this, "Base de datos sincronizada correctamente ✔");
-            
-        } catch (Exception ex) {
-            JOptionPane.showMessageDialog(this, "Error al traer datos de SQL: " + ex.getMessage());
-            ex.printStackTrace(); 
-        }*/
     }//GEN-LAST:event_btnConectarBDMouseClicked
 
     private void btnAcercaDeMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnAcercaDeMouseClicked
@@ -446,7 +409,6 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         }
     }
     
-    
     public void llenadoTablasGeneral(){
         labelCapital.setText("Capital: S/"+controlador.getCapital());
         DefaultTableModel modelo1 = (DefaultTableModel) tablaClientes.getModel();
@@ -474,33 +436,6 @@ public class PantallaPrincipal extends javax.swing.JFrame {
             modelo3.addRow(new Object[]{e.getTipo(), e.getNombre(), e.getApellido(), e.getTelefono(), e.getAtendidos()});
         }
     }
-    
-    public void prueba(){
-        ControllerSQL ctrl = new ControllerSQL();
-        try {
-            Producto p = new Producto(12312, "Pollo a la brasa",  60.90, "Rostizados", 10);
-            ctrl.insertarProducto(p);
-            System.out.println("Producto insertado ID=" + p.getID());
-
-            for (Producto prod : ctrl.listarProductos()) {
-                System.out.println(prod.getID() + " - " + prod.getNombre() + " - S/ " + prod.getPrecio() + " - stock:" + prod.getStock());
-            }
-
-            Cliente c = new Cliente(5432, 0, "Juan", "Perez", "12345678", "123456789", "Juancitop@gmail.com");
-            ctrl.insertarCliente(c);
-            System.out.println("Cliente insertado ID=" + c.getID());
-
-            List<ControllerSQL.VentaItem> items = new ArrayList<>();
-            items.add(new ControllerSQL.VentaItem(p.getID(), p.getPrecio(), 2)); // 2 unidades
-            int idVenta = ctrl.registrarVenta(c.getID(), items, p.getPrecio() * 2);
-            System.out.println("Venta registrada ID=" + idVenta);
-
-        } catch (SQLException ex) {
-            ex.printStackTrace();
-        }
-    }
-    
-    
     
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
